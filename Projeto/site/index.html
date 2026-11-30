@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facul Resolve — Projeto APS · UDF</title>
+  <meta name="description" content="Facul Resolve: proposta de sistema para registrar, encaminhar e acompanhar problemas da faculdade. Projeto acadêmico de Análise e Projeto de Sistemas — UDF.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#inicio" class="logo">🏫 Facul<span>Resolve</span></a>
+  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="nav-links">
+    <a href="#problema">Problema</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#simulador">Simulador</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#documentacao">Documentação</a>
+    <a href="#equipe">Equipe</a>
+    <a href="../mvp/index.html" class="btn btn-pequeno">Abrir MVP</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="inicio" class="hero">
+  <div class="hero-texto">
+    <p class="selo">Projeto APS · Engenharia de Software · UDF</p>
+    <h1>Viu um problema na faculdade?<br><span class="destaque">Relate e acompanhe até resolver.</span></h1>
+    <p class="lead">O <strong>Facul Resolve</strong> é a proposta de um canal único para estudantes e professores registrarem ocorrências, que chegam direto ao setor responsável e têm o andamento visível do início ao fim.</p>
+    <div class="hero-acoes">
+      <a href="../mvp/index.html" class="btn">▶ Experimentar o MVP</a>
+      <a href="#como-funciona" class="btn btn-contorno">Como funciona</a>
+    </div>
+    <ul class="hero-numeros">
+      <li><strong>4</strong><span>setores atendidos</span></li>
+      <li><strong>7</strong><span>categorias de problema</span></li>
+      <li><strong>3</strong><span>status acompanháveis</span></li>
+    </ul>
+  </div>
+
+  <div class="celular" aria-hidden="true">
+    <div class="celular-tela">
+      <div class="celular-topo">Minhas ocorrências</div>
+      <div class="oc-card" id="hero-card">
+        <div class="oc-linha"><strong>#127 · Internet / Wi-Fi</strong></div>
+        <div class="oc-linha muted">Bloco A · Sala 203</div>
+        <div class="oc-status" id="hero-status">🔴 Aberta</div>
+        <div class="oc-barra"><span id="hero-barra"></span></div>
+        <div class="oc-msg" id="hero-msg">Encaminhada para TI</div>
+      </div>
+      <div class="oc-card apagado">
+        <div class="oc-linha"><strong>#121 · Estrutura física</strong></div>
+        <div class="oc-linha muted">Bloco B · Sala 105</div>
+        <div class="oc-status">🟢 Resolvida</div>
+      </div>
+      <div class="oc-card apagado">
+        <div class="oc-linha"><strong>#118 · Sistema acadêmico</strong></div>
+        <div class="oc-linha muted">Portal do aluno</div>
+        <div class="oc-status">🟢 Resolvida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section id="problema" class="secao">
+  <h2>O problema</h2>
+  <p class="secao-intro">Hoje, quando algo dá errado na faculdade, quem percebe <strong>não sabe a quem recorrer</strong>. O relato vai por conversa, e-mail ou grupo de mensagens, se perde e ninguém sabe se alguém está cuidando.</p>
+  <div class="grade-cards">
+    <article class="card"><span class="icone">📽️</span><h3>Projetor quebrado</h3><p>A aula começa e o equipamento não liga. O professor avisa alguém no corredor e torce para dar certo.</p></article>
+    <article class="card"><span class="icone">📶</span><h3>Internet instável</h3><p>O Wi-Fi cai toda semana, cada aluno reclama num lugar diferente e a TI não sabe o tamanho do problema.</p></article>
+    <article class="card"><span class="icone">❄️</span><h3>Ar-condicionado</h3><p>O aparelho pinga ou não gela. O relato chega à infraestrutura dias depois, sem local exato.</p></article>
+    <article class="card"><span class="icone">💻</span><h3>Sistema acadêmico</h3><p>Nota que não aparece, matrícula com erro. O estudante não sabe se fala com a secretaria ou com a TI.</p></article>
+  </div>
+  <div class="consequencias">
+    <div><strong>Relatos perdidos</strong><span>sem registro nem protocolo</span></div>
+    <div><strong>Setor errado</strong><span>a demanda vai e volta</span></div>
+    <div><strong>Sem retorno</strong><span>quem relatou nunca sabe o resultado</span></div>
+    <div><strong>Sem dados</strong><span>a instituição não enxerga o que mais se repete</span></div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como-funciona" class="secao secao-clara">
+  <h2>Como funciona</h2>
+  <p class="secao-intro">Um fluxo simples, pensado para que um usuário novo consiga abrir uma ocorrência em <strong>até 5 passos e 3 minutos</strong> (RQ03).</p>
+  <ol class="passos">
+    <li><span class="passo-num">1</span><h3>Relatar</h3><p>Estudante ou professor informa categoria, local, descrição e, se quiser, uma foto.</p></li>
+    <li><span class="passo-num">2</span><h3>Encaminhar</h3><p>O sistema envia automaticamente ao setor certo, de acordo com a categoria.</p></li>
+    <li><span class="passo-num">3</span><h3>Acompanhar</h3><p>Quem relatou vê o status e o histórico e é avisado a cada atualização.</p></li>
+    <li><span class="passo-num">4</span><h3>Resolver</h3><p>O setor registra a solução aplicada. Sem solução descrita, nada é marcado como resolvido.</p></li>
+  </ol>
+  <div class="status-legenda">
+    <span class="pill vermelho">🔴 Aberta</span>
+    <span class="seta">→</span>
+    <span class="pill amarelo">🟡 Em andamento</span>
+    <span class="seta">→</span>
+    <span class="pill verde">🟢 Resolvida</span>
+  </div>
+</section>
+
+<!-- ============ SIMULADOR ============ -->
+<section id="simulador" class="secao">
+  <h2>Simulador de ocorrência</h2>
+  <p class="secao-intro">Escolha uma categoria e veja para onde a ocorrência vai e como o atendimento avança.</p>
+
+  <div class="simulador">
+    <div class="sim-controles">
+      <label for="sim-categoria">Categoria do problema</label>
+      <div class="sim-categorias" id="sim-categorias" role="radiogroup"></div>
+
+      <div class="sim-destino" id="sim-destino">
+        <span>Encaminhada automaticamente para</span>
+        <strong id="sim-setor">—</strong>
+      </div>
+
+      <div class="sim-botoes">
+        <button class="btn" id="sim-avancar" disabled>Avançar atendimento</button>
+        <button class="btn btn-contorno" id="sim-reiniciar">Recomeçar</button>
+      </div>
+      <p class="sim-regra" id="sim-regra"></p>
+    </div>
+
+    <div class="sim-linha-tempo">
+      <h3>Histórico da ocorrência</h3>
+      <ul id="sim-historico" class="linha-tempo">
+        <li class="vazio">Escolha uma categoria para abrir a ocorrência.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REQUISITOS ============ -->
+<section id="requisitos" class="secao secao-clara">
+  <h2>Requisitos e prioridades</h2>
+  <p class="secao-intro">Priorização feita pelo grupo com a técnica <strong>MoSCoW</strong>. O MVP entrega todos os requisitos <em>Must</em>.</p>
+
+  <div class="moscow">
+    <div class="moscow-col must">
+      <h3>Must <small>essencial</small></h3>
+      <ul>
+        <li><b>RF01</b> Login por perfil</li>
+        <li><b>RF02</b> Abrir ocorrência</li>
+        <li><b>RF03</b> Encaminhar ao setor</li>
+        <li><b>RF04</b> Consultar status e histórico</li>
+        <li><b>RF05</b> Setor atualiza e registra solução</li>
+      </ul>
+      <span class="entregue">✔ no MVP</span>
+    </div>
+    <div class="moscow-col should">
+      <h3>Should <small>importante</small></h3>
+      <ul>
+        <li><b>RF06</b> Notificar mudanças de status</li>
+        <li><b>RF07</b> Mural de comunicados e alertas</li>
+      </ul>
+      <span class="parcial">◐ RF06 simplificado no MVP</span>
+    </div>
+    <div class="moscow-col could">
+      <h3>Could <small>desejável</small></h3>
+      <ul>
+        <li><b>RF08</b> Relatórios por categoria, local e tempo de resolução</li>
+      </ul>
+    </div>
+    <div class="moscow-col wont">
+      <h3>Won't <small>nesta versão</small></h3>
+      <ul>
+        <li><b>RF09</b> Troca de mensagens dentro da ocorrência</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">Regras de negócio</h3>
+  <div class="grade-regras">
+    <div class="regra"><b>RN01</b> Só pessoas vinculadas à UDF podem abrir ocorrências.</div>
+    <div class="regra"><b>RN02</b> Toda ocorrência tem categoria e local e vai para um setor responsável.</div>
+    <div class="regra"><b>RN03</b> Só setores autorizados e a administração alteram status e publicam comunicados.</div>
+    <div class="regra"><b>RN04</b> Uma ocorrência só é resolvida com o registro da solução aplicada.</div>
+  </div>
+</section>
+
+<!-- ============ MVP ============ -->
+<section id="mvp" class="secao secao-destaque">
+  <div class="mvp-box">
+    <div>
+      <h2>Teste o MVP</h2>
+      <p>A primeira versão funcional já está pronta. Entre como estudante para abrir uma ocorrência e depois como setor para atendê-la.</p>
+      <ul class="contas">
+        <li><code>estudante@udf.edu.br</code> — abre e acompanha</li>
+        <li><code>ti@udf.edu.br</code> — atende ocorrências da TI</li>
+        <li><code>admin@udf.edu.br</code> — vê todos os setores</li>
+      </ul>
+      <p class="muted">Senha de todas as contas: <code>123456</code></p>
+    </div>
+    <a href="../mvp/index.html" class="btn btn-grande">▶ Abrir o MVP</a>
+  </div>
+</section>
+
+<!-- ============ DOCUMENTAÇÃO ============ -->
+<section id="documentacao" class="secao">
+  <h2>Documentação</h2>
+  <p class="secao-intro">Artefatos produzidos ao longo da disciplina. Clique para ampliar.</p>
+  <div class="galeria">
+    <figure data-img="../docs/Documenta%C3%A7%C3%A3oUML/facul_resolve_diagrama_de_classes.png">
+      <img src="../docs/Documenta%C3%A7%C3%A3oUML/facul_resolve_diagrama_de_classes.png" alt="Diagrama de classes do Facul Resolve" loading="lazy">
+      <figcaption>Diagrama de classes</figcaption>
+    </figure>
+    <figure data-img="../docs/Documenta%C3%A7%C3%A3oUML/facul_resolve_sequencia_uc02_abrir_ocorrencia.png">
+      <img src="../docs/Documenta%C3%A7%C3%A3oUML/facul_resolve_sequencia_uc02_abrir_ocorrencia.png" alt="Diagrama de sequência: abrir ocorrência" loading="lazy">
+      <figcaption>Sequência — UC02 Abrir ocorrência</figcaption>
+    </figure>
+    <figure data-img="../docs/Documenta%C3%A7%C3%A3oUML/atividade-aps.png">
+      <img src="../docs/Documenta%C3%A7%C3%A3oUML/atividade-aps.png" alt="Diagrama de atividades" loading="lazy">
+      <figcaption>Diagrama de atividades</figcaption>
+    </figure>
+    <figure data-img="../docs/ModelagemSistemas/lean-canvas1.png">
+      <img src="../docs/ModelagemSistemas/lean-canvas1.png" alt="Lean Canvas parte 1" loading="lazy">
+      <figcaption>Lean Canvas (1/2)</figcaption>
+    </figure>
+    <figure data-img="../docs/ModelagemSistemas/lean-canvas2.png">
+      <img src="../docs/ModelagemSistemas/lean-canvas2.png" alt="Lean Canvas parte 2" loading="lazy">
+      <figcaption>Lean Canvas (2/2)</figcaption>
+    </figure>
+  </div>
+  <div class="links-docs">
+    <a href="https://github.com/Jotagegmf/APS-4o-sem/blob/main/Projeto/MoSCoW.md">📋 Levantamento MoSCoW</a>
+    <a href="https://github.com/Jotagegmf/APS-4o-sem/blob/main/Projeto/Docs_Requisitos/ficha-elicita%C3%A7%C3%A3o.md">📝 Ficha de elicitação REQ-001</a>
+    <a href="https://github.com/Jotagegmf/APS-4o-sem/tree/main/Projeto">📂 Pasta do projeto</a>
+  </div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section id="equipe" class="secao secao-clara">
+  <h2>Equipe</h2>
+  <div class="equipe">
+    <a class="membro" href="https://github.com/Jotagegmf"><img src="https://github.com/Jotagegmf.png?size=160" alt="" loading="lazy"><strong>João Gabriel</strong><span>@Jotagegmf</span></a>
+    <a class="membro" href="https://github.com/joaovictorcode7"><img src="https://github.com/joaovictorcode7.png?size=160" alt="" loading="lazy"><strong>João Victor</strong><span>@joaovictorcode7</span></a>
+    <a class="membro" href="https://github.com/r31s"><img src="https://github.com/r31s.png?size=160" alt="" loading="lazy"><strong>Luan Reis</strong><span>@r31s</span></a>
+    <a class="membro" href="https://github.com/Lucca143"><img src="https://github.com/Lucca143.png?size=160" alt="" loading="lazy"><strong>Lucca Cavalcante</strong><span>@Lucca143</span></a>
+  </div>
+</section>
+
+<footer class="rodape">
+  <p><strong>Facul Resolve</strong> · Análise e Projeto de Sistemas · Engenharia de Software — Centro Universitário do Distrito Federal (UDF) · 2026</p>
+  <p class="muted">Proposta acadêmica. Fluxos, setores e regras são demonstrativos e dependeriam de análise e aprovação da UDF.</p>
+</footer>
+
+<dialog id="lightbox">
+  <img id="lightbox-img" alt="">
+  <button id="lightbox-fechar" class="btn" aria-label="Fechar">Fechar ✕</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

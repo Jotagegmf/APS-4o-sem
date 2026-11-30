@@ -21,7 +21,7 @@ O sistema poderá apresentar:
 **Equipe do projeto:**
 [João Gabriel](https://github.com/Jotagegmf) |
 [João Victor](https://github.com/joaovictorcode7) |
-luanreis | 
+[Luan Reis](https://github.com/r31s) |
 [Lucca Cavalcante](https://github.com/Lucca143)
 
 
@@ -35,12 +35,16 @@ luanreis |
 ### 📍 WHERE (Onde?)
 - **Instituição:** Centro Universitário do Distrito Federal (UDF)
 - **Ambiente analisado:** salas, laboratórios, áreas comuns, sistemas acadêmicos e demais espaços usados pela comunidade acadêmica
-- **Repositório:** link-rep
+- **Repositório:** https://github.com/Jotagegmf/APS-4o-sem
 
 ### 🎯 WHY (Por quê?)
 Hoje, quando alguém encontra um problema na faculdade (projetor quebrado, internet instável, ar-condicionado sem funcionar, falha em sistema acadêmico,falta de professor, animais em sala...), nem sempre sabe a quem recorrer. Os relatos acontecem de forma informal, se perdem e não têm acompanhamento. Quem relata não sabe se o problema foi recebido, quem está cuidando dele nem quando será resolvido.
 
 Sem um canal centralizado, a instituição também tem dificuldade para priorizar ocorrências, identificar problemas recorrentes e avisar a comunidade sobre manutenções e resoluções.
+
+## 🌐 Site e MVP
+- [Site de apresentação](site/index.html) — página interativa do projeto ([detalhes](Apresentacao.md))
+- [MVP](mvp/index.html) — primeira versão funcional do sistema
 
 ## Problema a ser resolvido
 A ausência de um canal único e organizado para relatar problemas e receber retorno dificulta a resolução, gera retrabalho, reduz a transparência e prejudica a experiência de estudantes e professores.
@@ -104,7 +108,7 @@ Nesta etapa, o projeto está concentrado na análise do problema e na definiçã
 - [x] Levantamento inicial de funcionalidades
 - [x] Análise de requisitos
 - [x] Estudo de viabilidade
-- [ ] Criação de protótipo das telas
+- [x] Criação de protótipo das telas ([MVP](mvp/index.html))
 - [ ] Validação da proposta com estudantes e professores
 - [ ] Apresentação final
 
