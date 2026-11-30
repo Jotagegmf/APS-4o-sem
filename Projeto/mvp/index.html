@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facul Resolve — MVP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>🏫 Facul Resolve</h1>
+    <div id="usuario-info" class="usuario-info oculto">
+      <span id="usuario-nome"></span>
+      <button id="btn-sair" class="btn btn-secundario">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- RF01: Autenticação -->
+    <section id="tela-login" class="cartao">
+      <h2>Entrar</h2>
+      <form id="form-login">
+        <label>E-mail institucional
+          <input type="email" id="login-email" required placeholder="nome@udf.edu.br">
+        </label>
+        <label>Senha
+          <input type="password" id="login-senha" required>
+        </label>
+        <p id="login-erro" class="erro oculto">E-mail ou senha inválidos.</p>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <details class="contas-demo">
+        <summary>Contas de demonstração (senha: <code>123456</code>)</summary>
+        <ul id="lista-contas-demo"></ul>
+      </details>
+    </section>
+
+    <!-- Área do estudante/professor -->
+    <section id="tela-solicitante" class="oculto">
+      <nav class="abas">
+        <button class="aba ativa" data-aba="nova">Nova ocorrência</button>
+        <button class="aba" data-aba="minhas">Minhas ocorrências <span id="badge-notif" class="badge oculto"></span></button>
+      </nav>
+
+      <!-- RF02: Abrir ocorrência -->
+      <div id="aba-nova" class="cartao">
+        <h2>Registrar problema</h2>
+        <form id="form-ocorrencia">
+          <label>Categoria *
+            <select id="oc-categoria" required></select>
+          </label>
+          <label>Local *
+            <input type="text" id="oc-local" required placeholder="Ex.: Bloco A, Sala 203">
+          </label>
+          <label>Descrição *
+            <textarea id="oc-descricao" required rows="4" placeholder="Ex.: O projetor não liga."></textarea>
+          </label>
+          <label>Foto (opcional)
+            <input type="file" id="oc-foto" accept="image/*">
+          </label>
+          <p id="oc-setor-preview" class="dica"></p>
+          <button type="submit" class="btn">Enviar ocorrência</button>
+        </form>
+        <p id="oc-sucesso" class="sucesso oculto"></p>
+      </div>
+
+      <!-- RF04: Consultar status e histórico -->
+      <div id="aba-minhas" class="oculto">
+        <div id="lista-minhas" class="lista"></div>
+      </div>
+    </section>
+
+    <!-- RF05: Painel do setor -->
+    <section id="tela-setor" class="oculto">
+      <div class="cartao filtros">
+        <h2 id="titulo-painel">Painel do setor</h2>
+        <label>Filtrar por status
+          <select id="filtro-status">
+            <option value="">Todos</option>
+            <option value="aberta">🔴 Aberta</option>
+            <option value="em_andamento">🟡 Em andamento</option>
+            <option value="resolvida">🟢 Resolvida</option>
+          </select>
+        </label>
+      </div>
+      <div id="lista-setor" class="lista"></div>
+    </section>
+  </main>
+
+  <!-- Modal de detalhes -->
+  <dialog id="modal-detalhe">
+    <div id="detalhe-conteudo"></div>
+    <form id="form-atualizar" class="oculto">
+      <h3>Atualizar ocorrência</h3>
+      <label>Novo status
+        <select id="upd-status">
+          <option value="aberta">🔴 Aberta</option>
+          <option value="em_andamento">🟡 Em andamento</option>
+          <option value="resolvida">🟢 Resolvida</option>
+        </select>
+      </label>
+      <label>Comentário / solução aplicada
+        <textarea id="upd-comentario" rows="3"></textarea>
+      </label>
+      <p id="upd-erro" class="erro oculto"></p>
+      <button type="submit" class="btn">Salvar</button>
+    </form>
+    <button id="btn-fechar-modal" class="btn btn-secundario">Fechar</button>
+  </dialog>
+
+  <footer>Projeto APS — UDF · MVP acadêmico (dados salvos apenas neste navegador)</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
